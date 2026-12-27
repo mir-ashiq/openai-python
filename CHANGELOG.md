@@ -6,6 +6,14 @@
 
 * **websockets:** Opt in to SDK errors on connect with `websocket_connection_options={"use_sdk_errors": True}` (default in v4) ([#4384](https://github.com/openai/openai-python/issues/4384)).
 
+## [3.77.0](https://github.com/openai/openai-python/compare/v3.76.1...v3.77.0) (2026-12-27)
+
+
+### Features
+
+* **api:** expand model listing, agent, media, and admin APIs ([#4546](https://github.com/openai/openai-python/issues/4546)) ([0804861](https://github.com/openai/openai-python/commit/0804861b046b819b56c0ad619a0db4ca06c7a235))
+* **api:** support organization profiles and policy settings ([#4551](https://github.com/openai/openai-python/issues/4551)) ([feea9da](https://github.com/openai/openai-python/commit/feea9da036222246eecef6fcdd8778c57734be6b))
+
 ## [3.76.1](https://github.com/openai/openai-python/compare/v3.76.0...v3.76.1) (2026-12-23)
 
 
