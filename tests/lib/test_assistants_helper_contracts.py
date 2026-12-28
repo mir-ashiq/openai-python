@@ -19,8 +19,14 @@ pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
 @pytest.mark.parametrize("terminal", ["requires_action", "cancelled", "completed", "failed", "expired", "incomplete"])
 @pytest.mark.parametrize(
     ("interval", "server_headers", "expected_sleep"),
-    [(omit, {}, 1.0), (omit, {"openai-poll-after-ms": "125"}, 0.125), (275, {"openai-poll-after-ms": "125"}, 0.275)],
-    ids=["fallback", "server", "explicit"],
+    [
+        (omit, {}, 1.0),
+        (omit, {"openai-poll-after-ms": "125"}, 0.125),
+        (omit, {"openai-poll-after-ms": "-1"}, 1.0),
+        (omit, {"openai-poll-after-ms": "2147483648"}, 1.0),
+        (275, {"openai-poll-after-ms": "125"}, 0.275),
+    ],
+    ids=["fallback", "server", "negative-server-hint", "overflow-server-hint", "explicit"],
 )
 async def test_run_poll_http_options_and_terminal_states(
     async_: bool, terminal: str, interval: Any, server_headers: dict[str, str], expected_sleep: float
